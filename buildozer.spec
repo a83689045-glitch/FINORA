@@ -1,5 +1,6 @@
 [app]
 title = FINORA
+icon.filename = finora_logo.png
 package.name = finora
 package.domain = org.finora
 source.dir = .
