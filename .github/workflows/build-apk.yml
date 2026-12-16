@@ -15,7 +15,7 @@ jobs:
           export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
           export PATH=$JAVA_HOME/bin:$PATH
           pip install buildozer==1.5.0 cython==0.29.36
-          yes | buildozer android debug
+          buildozer -v android debug
       - uses: actions/upload-artifact@v4
         with:
           name: FINORA-APK
