@@ -1,6 +1,4 @@
 import os
-os.environ['KIVY_GL_BACKEND'] = 'angle_sdl2'
-os.environ['KIVY_WINDOW'] = 'sdl2'
 from kivy.app import App
 from kivy.uix.image import Image
 from kivy.core.window import Window
@@ -28,7 +26,6 @@ WHITE = (1, 1, 1, 1)
 TEXT_COLOR = (0.12, 0.16, 0.25, 1)
 GREY = (0.45, 0.50, 0.60, 1)
 
-Window.size = (480, 780)
 Window.clearcolor = LIGHT_BLUE
 
 APP = None
@@ -905,11 +902,10 @@ class ExpenseTrackerApp(App):
             spacing=dp(5)
         )
 
-        logo = Image(
-            source="finora_logo.png",
-            size_hint=(None, None),
-            size=(dp(50), dp(50))
-        )
+        try:
+            logo = Image(source="finora_logo.png", size_hint=(None, None), size=(dp(50), dp(50)))
+        except:
+            logo = Label(text="F", font_size=sp(25), bold=True, color=DARK_BLUE)
 
         title = Label(
             text="FINORA",
