@@ -9,7 +9,7 @@ jobs:
         run: |
           sudo apt update
           sudo apt install -y openjdk-17-jdk python3-pip python3-dev libffi-dev libssl-dev git unzip
-          pip install buildozer cython==0.29.36
+          pip install https://github.com/kivy/buildozer/archive/master.zip cython==0.29.36
           yes | buildozer android debug
       - uses: actions/upload-artifact@v4
         with:
