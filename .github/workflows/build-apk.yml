@@ -11,7 +11,7 @@ jobs:
           sudo apt install -y openjdk-17-jdk python3-pip
           pip install buildozer
           buildozer android debug
-      - uses: action/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
           name: FINORA-APK
           path: bin/*.apk
