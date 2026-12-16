@@ -1,17 +1,19 @@
 name: Build FINORA APK
-on: [push]
+on:
+  push:
+    branches: [ main ]
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v3
-    - name: Build With Buildozer
-    uses: ArtemSBulgakov/buildozer-action@v1
-    with:
-       command: buildozer android debug
-       buildozer_version: stable
-    - name: Upload APK
-      uses: actions/upload-artifact@v3
-      with:
-        name: FINORA-APK
-        path: bin/*.apk
+      - uses: actions/checkout@v4
+      - name: Build With Buildozer
+        uses: ArtemSBulgakov/buildozer-action@v1
+        with:
+          command: buildozer android debug
+          buildozer_version: stable
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: FINORA-APK
+          path: bin/*.apk
