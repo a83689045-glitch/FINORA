@@ -5,8 +5,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: ArtemSBulgakov/buildozer-action@v1
-      - uses: actions/upload-artifact@v4
+      - name: Build APK
+        run: |
+          sudo apt update
+          sudo apt install -y openjdk-17-jdk python3-pip
+          pip install buildozer
+          buildozer android debug
+      - uses: action/upload-artifact@v4
         with:
           name: FINORA-APK
           path: bin/*.apk
